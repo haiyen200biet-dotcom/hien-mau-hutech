@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Lịch sử hiến máu của tôi - HUTECH{% endblock %}
+{% block content %}
+<h1 class="page-title">Lịch sử &amp; Giấy chứng nhận của tôi</h1>
+
+{% if profile %}
+<div class="panel">
+    <h2>Thông tin cá nhân</h2>
+    <p>
+        <strong>{{ profile.ho_ten }}</strong> ({{ profile.ma_so }}) — {{ profile.loai_doi_tuong }} |
+        {{ profile.lop_hoac_chuc_vu }} | Khoa {{ profile.ten_khoa }} |
+        Nhóm máu: <strong>{{ profile.nhom_mau }}{{ profile.yeu_to_rh if profile.nhom_mau != 'Chưa rõ' and profile.yeu_to_rh != 'Chưa rõ' else '' }}</strong> |
+        Cân nặng: {{ profile.can_nang }} kg
+    </p>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h2>Các lượt đăng ký và hiến máu</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Đợt hiến máu</th>
+                    <th>Ngày tổ chức</th>
+                    <th>Địa điểm</th>
+                    <th>Thể tích</th>
+                    <th>Khám sàng lọc</th>
+                    <th>Trạng thái</th>
+                    <th>Chứng nhận / Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in history %}
+                <tr>
+                    <td>{{ row.ten_dot }}</td>
+                    <td>{{ row.ngay_to_chuc }}</td>
+                    <td>{{ row.dia_diem }}</td>
+                    <td>{{ row.the_tich_ml }} ml</td>
+                    <td>{{ row.du_dieu_kien }}</td>
+                    <td>
+                        {% if row.trang_thai_hien == 'Đã hiến' %}
+                            <span class="badge badge-green">Đã hiến</span>
+                        {% elif row.trang_thai_hien == 'Hủy' %}
+                            <span class="badge badge-red">Hủy</span>
+                        {% else %}
+                            <span class="badge badge-blue">Đã đăng ký</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.ma_gcn %}
+                            <a href="{{ url_for('certificate_print', ma_gcn=row.ma_gcn) }}" target="_blank" class="btn btn-sm">Xem / In GCN</a>
+                        {% elif row.trang_thai_hien == 'Đã đăng ký' %}
+                            <form method="post" action="{{ url_for('donation_cancel', ma_phieu=row.ma_phieu) }}" onsubmit="return confirm('Hủy đăng ký đợt này?');">
+                                <button type="submit" class="btn btn-sm btn-danger">Hủy đăng ký</button>
+                            </form>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="7" style="text-align:center;">Bạn chưa có lịch sử đăng ký hiến máu.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Đợt hiến máu - HUTECH{% endblock %}
+{% block content %}
+<h1 class="page-title">Đợt hiến máu nhân đạo</h1>
+
+{% if session.get('role') == 'ADMIN' %}
+<div class="panel">
+    <h2>Tạo đợt hiến máu mới</h2>
+    <form method="post" action="{{ url_for('campaign_add') }}">
+        <div class="form-grid">
+            <div class="form-group">
+                <label>Tên đợt *</label>
+                <input type="text" name="ten_dot" required>
+            </div>
+            <div class="form-group">
+                <label>Ngày tổ chức *</label>
+                <input type="date" name="ngay_to_chuc" required>
+            </div>
+            <div class="form-group">
+                <label>Giờ bắt đầu</label>
+                <input type="time" name="gio_bat_dau" value="07:00">
+            </div>
+            <div class="form-group">
+                <label>Giờ kết thúc</label>
+                <input type="time" name="gio_ket_thuc" value="11:30">
+            </div>
+            <div class="form-group">
+                <label>Địa điểm *</label>
+                <input type="text" name="dia_diem" required>
+            </div>
+            <div class="form-group">
+                <label>Đơn vị tiếp nhận *</label>
+                <input type="text" name="don_vi_tiep_nhan" required>
+            </div>
+            <div class="form-group">
+                <label>Chỉ tiêu (người) *</label>
+                <input type="number" name="chi_tieu" min="1" value="300" required>
+            </div>
+            <div class="form-group">
+                <label>Trạng thái</label>
+                <select name="trang_thai">
+                    <option value="Đang mở">Đang mở</option>
+                    <option value="Sắp diễn ra">Sắp diễn ra</option>
+                    <option value="Đã kết thúc">Đã kết thúc</option>
+                </select>
+            </div>
+        </div>
+        <div style="margin-top:12px;">
+            <button type="submit" class="btn">Tạo đợt hiến máu</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+<div class="panel">
+    <h2>Danh sách các đợt hiến máu</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên đợt</th>
+                    <th>Ngày &amp; Giờ</th>
+                    <th>Địa điểm</th>
+                    <th>Đơn vị tiếp nhận</th>
+                    <th>Đăng ký / Chỉ tiêu</th>
+                    <th>Đã hiến</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in campaigns %}
+                <tr>
+                    <td>{{ c.ma_dot }}</td>
+                    <td>{{ c.ten_dot }}</td>
+                    <td>{{ c.ngay_to_chuc }}<br><small>{{ c.gio_bat_dau }} – {{ c.gio_ket_thuc }}</small></td>
+                    <td>{{ c.dia_diem }}</td>
+                    <td>{{ c.don_vi_tiep_nhan }}</td>
+                    <td>{{ c.so_dang_ky }} / {{ c.chi_tieu }}</td>
+                    <td>{{ c.so_da_hien or 0 }}</td>
+                    <td>
+                        {% if c.trang_thai == 'Đang mở' %}
+                            <span class="badge badge-green">Đang mở</span>
+                        {% elif c.trang_thai == 'Sắp diễn ra' %}
+                            <span class="badge badge-blue">Sắp diễn ra</span>
+                        {% else %}
+                            <span class="badge badge-gray">Đã kết thúc</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if session.get('role') == 'ADMIN' %}
+                            <form method="post" action="{{ url_for('campaign_status', ma_dot=c.ma_dot) }}" style="display:flex; gap:4px;">
+                                <select name="trang_thai" style="height:26px;">
+                                    {% for st in ['Sắp diễn ra', 'Đang mở', 'Đã kết thúc'] %}
+                                        <option value="{{ st }}" {% if c.trang_thai == st %}selected{% endif %}>{{ st }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-sm">Lưu</button>
+                            </form>
+                        {% else %}
+                            {% if c.ma_dot in da_dang_ky_set %}
+                                <span class="badge badge-blue">Đã có phiếu</span>
+                            {% elif c.trang_thai == 'Đang mở' %}
+                                <form method="post" action="{{ url_for('campaign_register', ma_dot=c.ma_dot) }}">
+                                    <button type="submit" class="btn btn-sm">Đăng ký</button>
+                                </form>
+                            {% else %}
+                                <span style="color:#656d76;">—</span>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

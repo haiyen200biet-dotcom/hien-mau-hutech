@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUTECH ID SSO - Quản lý Hiến máu Nhân đạo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-brand">
+            <img src="{{ url_for('static', filename='images/logo-hutech.png') }}"
+                 alt="HUTECH" style="height:46px;"
+                 onerror="this.style.display='none'; document.getElementById('badge-fallback').style.display='flex';">
+            <div id="badge-fallback" class="login-brand-badge" style="display:none;">HUTECH</div>
+            <div class="login-brand-text">
+                <div class="school">HUTECH</div>
+                <div class="sub">Đại học Công nghệ Tp.HCM</div>
+            </div>
+        </div>
+
+        <div class="login-title">HUTECH ID SSO</div>
+        <div class="login-subtitle">Chào mừng trở lại, Đăng nhập để tiếp tục truy cập</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}" style="text-align:left; margin-bottom:12px;">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" class="login-form">
+            <div class="field">
+                <input type="text" name="username" placeholder="MSSV / Mã GV / admin" required autofocus>
+            </div>
+            <div class="field">
+                <input type="password" id="password" name="password" placeholder="Mật khẩu" required>
+                <button type="button" class="pw-toggle" onclick="togglePw()" title="Ẩn/hiện mật khẩu">Hiện</button>
+            </div>
+            <div class="forgot-row">
+                <a href="{{ url_for('register') }}">Đăng ký tài khoản</a>
+                <a href="#" onclick="alert('Vui lòng liên hệ Phòng Công tác Sinh viên / Quản trị hệ thống HUTECH để cấp lại mật khẩu.'); return false;">Quên mật khẩu?</a>
+            </div>
+            <button type="submit" class="btn-sso">Đăng nhập</button>
+        </form>
+
+        <div class="login-footer">
+            Version 3.5.1<br>
+            &copy; 2012 - 2026, Bản quyền của HUTECH
+        </div>
+    </div>
+
+    <script>
+        function togglePw() {
+            const inp = document.getElementById("password");
+            const btn = document.querySelector(".pw-toggle");
+            if (inp.type === "password") {
+                inp.type = "text";
+                btn.textContent = "Ẩn";
+            } else {
+                inp.type = "password";
+                btn.textContent = "Hiện";
+            }
+        }
+    </script>
+</body>
+</html>

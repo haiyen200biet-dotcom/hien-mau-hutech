@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản - HUTECH ID SSO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+    <div class="login-card register-card">
+        <div class="login-brand">
+            <img src="{{ url_for('static', filename='images/logo-hutech.png') }}"
+                 alt="HUTECH" style="height:40px;"
+                 onerror="this.style.display='none'; document.getElementById('badge-fallback').style.display='flex';">
+            <div id="badge-fallback" class="login-brand-badge" style="display:none; width:40px; height:40px;">HUTECH</div>
+            <div class="login-brand-text">
+                <div class="school" style="font-size:24px;">HUTECH</div>
+                <div class="sub">Đăng ký hồ sơ Hiến máu Nhân đạo</div>
+            </div>
+        </div>
+
+        <div class="login-title">Đăng ký tài khoản Giảng viên / Sinh viên</div>
+        <div class="login-subtitle">Điền đầy đủ thông tin cá nhân để tham gia đăng ký hiến máu</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="post" class="login-form">
+            <div class="form-grid">
+                <div class="field">
+                    <label>Mã số (MSSV / Mã GV) *</label>
+                    <input type="text" name="ma_so" placeholder="VD: 2380609999" required>
+                </div>
+                <div class="field">
+                    <label>Họ và tên *</label>
+                    <input type="text" name="ho_ten" required>
+                </div>
+                <div class="field">
+                    <label>Giới tính</label>
+                    <select name="gioi_tinh">
+                        <option value="Nam">Nam</option>
+                        <option value="Nữ">Nữ</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Ngày sinh (18–60 tuổi) *</label>
+                    <input type="date" name="ngay_sinh" required>
+                </div>
+                <div class="field">
+                    <label>Số CCCD *</label>
+                    <input type="text" name="cccd" required>
+                </div>
+                <div class="field">
+                    <label>Số điện thoại *</label>
+                    <input type="text" name="so_dien_thoai" required>
+                </div>
+                <div class="field">
+                    <label>Email *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="field">
+                    <label>Đối tượng</label>
+                    <select name="loai_doi_tuong">
+                        <option value="Sinh viên">Sinh viên</option>
+                        <option value="Giảng viên">Giảng viên</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Lớp / Chức vụ *</label>
+                    <input type="text" name="lop_hoac_chuc_vu" placeholder="VD: 23DTHE4" required>
+                </div>
+                <div class="field">
+                    <label>Khoa / Đơn vị</label>
+                    <select name="ma_khoa">
+                        {% for k in khoa_list %}
+                            <option value="{{ k.ma_khoa }}">{{ k.ten_khoa }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Nhóm máu</label>
+                    <select name="nhom_mau">
+                        <option value="Chưa rõ">Chưa rõ</option>
+                        <option value="O">O</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="AB">AB</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Yếu tố Rh</label>
+                    <select name="yeu_to_rh">
+                        <option value="Chưa rõ">Chưa rõ</option>
+                        <option value="+">+</option>
+                        <option value="-">-</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Cân nặng (kg) *</label>
+                    <input type="number" step="0.5" min="1" name="can_nang" required>
+                </div>
+                <div class="field">
+                    <label>Mật khẩu (tối thiểu 6 ký tự) *</label>
+                    <input type="password" name="password" minlength="6" required>
+                </div>
+                <div class="field">
+                    <label>Xác nhận mật khẩu *</label>
+                    <input type="password" name="confirm_password" minlength="6" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-sso" style="margin-top:8px;">Tạo tài khoản</button>
+        </form>
+
+        <div class="login-link">
+            Đã có tài khoản? <a href="{{ url_for('login') }}">Quay lại đăng nhập</a>
+        </div>
+    </div>
+</body>
+</html>

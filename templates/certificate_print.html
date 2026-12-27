@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giấy chứng nhận {{ cert.ma_gcn }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="cert-page">
+        <div class="cert-header">
+            <div>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ TP.HCM (HUTECH)</div>
+            <div><small>{{ cert.noi_cap }}</small></div>
+            <h1>GIẤY CHỨNG NHẬN HIẾN MÁU TÌNH NGUYỆN</h1>
+            <div>Mã GCN: <strong>{{ cert.ma_gcn }}</strong> | Số thẻ: <strong>{{ cert.so_the_hien_mau }}</strong></div>
+        </div>
+        <div class="cert-body">
+            <p>Chứng nhận Ông/Bà: <strong>{{ cert.ho_ten }}</strong></p>
+            <p>Mã số SV/GV: <strong>{{ cert.ma_so }}</strong> ({{ cert.loai_doi_tuong }} — {{ cert.lop_hoac_chuc_vu }} — Khoa {{ cert.ten_khoa }})</p>
+            <p>Ngày sinh: {{ cert.ngay_sinh }} | Số CCCD: {{ cert.cccd }}</p>
+            <p>Nhóm máu: <strong>{{ cert.nhom_mau }}{{ cert.yeu_to_rh if cert.nhom_mau != 'Chưa rõ' and cert.yeu_to_rh != 'Chưa rõ' else '' }}</strong></p>
+            <p>Đã tham gia hiến máu nhân đạo tại: <strong>{{ cert.ten_dot }}</strong></p>
+            <p>Địa điểm: {{ cert.dia_diem }} | Ngày hiến: <strong>{{ cert.ngay_to_chuc }}</strong></p>
+            <p>Thể tích máu đã hiến: <strong>{{ cert.the_tich_ml }} ml</strong></p>
+            <p style="text-align:right; margin-top:28px;">TP. Hồ Chí Minh, ngày cấp {{ cert.ngay_cap }}</p>
+        </div>
+        <div class="cert-actions no-print">
+            <button class="btn" onclick="window.print()">In / Lưu PDF</button>
+            <button class="btn btn-secondary" onclick="window.close()">Đóng</button>
+        </div>
+    </div>
+</body>
+</html>

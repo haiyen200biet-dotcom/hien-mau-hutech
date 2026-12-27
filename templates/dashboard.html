@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Tổng quan - Quản lý Hiến máu HUTECH{% endblock %}
+{% block content %}
+<h1 class="page-title">Tổng quan hệ thống</h1>
+
+<div class="stats-grid">
+    <div class="stat-box">
+        <div class="stat-label">Tổng người tham gia</div>
+        <div class="stat-value">{{ tong_nguoi }}</div>
+        <div class="stat-label" style="margin-top:4px;">SV: {{ tong_sv }} | GV: {{ tong_gv }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Tổng số đợt hiến máu</div>
+        <div class="stat-value">{{ tong_dot }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Lượt hiến máu thành công</div>
+        <div class="stat-value red">{{ tong_luot_hien }}</div>
+    </div>
+    <div class="stat-box">
+        <div class="stat-label">Tổng lượng máu tiếp nhận</div>
+        <div class="stat-value red">{{ "{:,}".format(tong_ml) }} ml</div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Phân bố nhóm máu (trên hồ sơ)</h2>
+    {% for r in nhom_mau_rows %}
+        {% set pct = (r.so_luong * 100 / tong_nguoi) if tong_nguoi > 0 else 0 %}
+        <div class="bar-row">
+            <div class="bar-label">{{ r.nhom_mau }}</div>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: {{ pct|round(1) }}%;"></div>
+            </div>
+            <div class="bar-count">{{ r.so_luong }}</div>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="panel">
+    <h2>Phiếu hiến máu gần đây</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã phiếu</th>
+                    <th>Mã số</th>
+                    <th>Họ tên</th>
+                    <th>Đối tượng</th>
+                    <th>Đợt hiến máu</th>
+                    <th>Ngày tổ chức</th>
+                    <th>Thể tích (ml)</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in recent_donations %}
+                <tr>
+                    <td>#{{ row.ma_phieu }}</td>
+                    <td>{{ row.ma_so }}</td>
+                    <td>{{ row.ho_ten }}</td>
+                    <td>{{ row.loai_doi_tuong }}</td>
+                    <td>{{ row.ten_dot }}</td>
+                    <td>{{ row.ngay_to_chuc }}</td>
+                    <td>{{ row.the_tich_ml }}</td>
+                    <td>
+                        {% if row.trang_thai_hien == 'Đã hiến' %}
+                            <span class="badge badge-green">Đã hiến</span>
+                        {% elif row.trang_thai_hien == 'Hủy' %}
+                            <span class="badge badge-red">Hủy</span>
+                        {% else %}
+                            <span class="badge badge-blue">Đã đăng ký</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

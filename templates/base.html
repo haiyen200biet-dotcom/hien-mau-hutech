@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Quản lý Hiến máu Nhân đạo HUTECH{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-line">HUTECH | Hệ thống Quản lý Hiến máu Nhân đạo</div>
+            <div class="user-line">
+                <span>{{ session.get('full_name') }} ({{ session.get('user_id') }})</span>
+                <a href="{{ url_for('change_password') }}">Đổi mật khẩu</a>
+                <a href="{{ url_for('logout') }}">Đăng xuất</a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            {% if session.get('role') == 'ADMIN' %}
+                <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Tổng quan</a>
+                <a href="{{ url_for('donors') }}" class="{% if request.endpoint == 'donors' %}active{% endif %}">Người hiến máu</a>
+                <a href="{{ url_for('campaigns') }}" class="{% if request.endpoint == 'campaigns' %}active{% endif %}">Đợt hiến máu</a>
+                <a href="{{ url_for('donations') }}" class="{% if request.endpoint == 'donations' %}active{% endif %}">Phiếu hiến máu</a>
+                <a href="{{ url_for('certificates') }}" class="{% if request.endpoint == 'certificates' %}active{% endif %}">Giấy chứng nhận</a>
+            {% else %}
+                <a href="{{ url_for('campaigns') }}" class="{% if request.endpoint == 'campaigns' %}active{% endif %}">Đợt hiến máu</a>
+                <a href="{{ url_for('my_history') }}" class="{% if request.endpoint == 'my_history' %}active{% endif %}">Lịch sử &amp; Chứng nhận của tôi</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="alert alert-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

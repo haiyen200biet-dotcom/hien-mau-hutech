@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Giấy chứng nhận - HUTECH{% endblock %}
+{% block content %}
+<h1 class="page-title">Danh sách Giấy chứng nhận hiến máu</h1>
+
+<div class="panel">
+    <div class="panel-head">
+        <h2>Giấy chứng nhận đã cấp</h2>
+        <a href="{{ url_for('export_certificates') }}" class="btn btn-excel btn-sm">Xuất Excel (.xlsx)</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mã GCN</th>
+                    <th>Số thẻ hiến máu</th>
+                    <th>Mã số</th>
+                    <th>Họ tên</th>
+                    <th>Đợt hiến máu</th>
+                    <th>Thể tích</th>
+                    <th>Ngày cấp</th>
+                    <th>Đơn vị cấp</th>
+                    <th>In</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in certs %}
+                <tr>
+                    <td>{{ c.ma_gcn }}</td>
+                    <td>{{ c.so_the_hien_mau }}</td>
+                    <td>{{ c.ma_so }}</td>
+                    <td>{{ c.ho_ten }}</td>
+                    <td>{{ c.ten_dot }}</td>
+                    <td>{{ c.the_tich_ml }} ml</td>
+                    <td>{{ c.ngay_cap }}</td>
+                    <td>{{ c.noi_cap }}</td>
+                    <td>
+                        <a href="{{ url_for('certificate_print', ma_gcn=c.ma_gcn) }}" target="_blank" class="btn btn-sm">Xem / In</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
