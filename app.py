@@ -13,7 +13,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from database import get_db, init_db
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "hutech-hien-mau-2026-dev")
+app.secret_key = (os.environ.get("SECRET_KEY") or "").strip() or "hutech-hien-mau-2026-dev"
 
 init_db()
 
