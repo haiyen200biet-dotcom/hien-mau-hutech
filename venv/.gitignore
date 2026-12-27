@@ -1,0 +1,17 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+*# Môi trường ảo & cache Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Biến môi trường & cấu hình cá nhân
+.env
+.vscode/
+
+# File cơ sở dữ liệu phát sinh khi test (app.py sẽ tự tạo lại khi chạy)
+*.db
+
+# File hệ điều hành
+Thumbs.db
+desktop.ini
